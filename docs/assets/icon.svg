@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="18" y="18" width="72" height="72" rx="17.28" ry="17.28"/>
+    </clipPath>
+    <linearGradient id="oceanBg" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="98" y2="98">
+      <stop offset="0%" stop-color="#4DD8FF"/>
+      <stop offset="54%" stop-color="#009FE8"/>
+      <stop offset="100%" stop-color="#045FB2"/>
+    </linearGradient>
+    <radialGradient id="sunlight" gradientUnits="userSpaceOnUse" cx="30" cy="24" r="68">
+      <stop offset="0%" stop-color="#B8F4FF" stop-opacity="0.188"/>
+      <stop offset="100%" stop-color="#009FE8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="108" height="108" fill="url(#oceanBg)"/>
+    <rect x="0" y="0" width="108" height="108" fill="url(#sunlight)"/>
+    <path d="M29.6,55.5 C41.2,34.6 55.2,74.0 78.4,46.2" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+    <path d="M34.3,69.4 C45.9,52.0 58.6,79.8 77.2,61.3" fill="none" stroke="#FFFFFF" stroke-opacity="0.533" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+</svg>

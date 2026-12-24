@@ -1,14 +1,44 @@
+<div align="center">
+
+<img src="docs/assets/icon.svg" alt="Aqua Groove" width="88">
+
 # Aqua Groove
 
-诞生于沼津海风与旋律交织的午后——一款纯粹、安静、轻盈的 Material Design 3 开源安卓音乐播放器（当前版本：`v1.2.0`）。
+诞生于沼津海风与旋律交织的午后——一款纯粹、安静、轻盈的 Material Design 3 开源安卓音乐播放器。
 
-## 项目亮点
+[![Release](https://img.shields.io/github/v/release/NeverSettleMem/Aqua-Groove?style=flat-square&label=release)](https://github.com/NeverSettleMem/Aqua-Groove/releases/latest)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/NeverSettleMem/Aqua-Groove/releases/latest)
+[![License](https://img.shields.io/github/license/NeverSettleMem/Aqua-Groove?style=flat-square)](LICENSE)
 
-- **双模式严格独立**：本地音乐（MediaStore 扫描、DokiMeki 红心收藏、在线封面歌词匹配）与在线模式（二维码 / Cookie 登录、全量歌单同步、四档音质播放、云端增删改歌单）在数据层与设置层完全独立。
-- **极简原创界面**：首页集成 VIP 分级头像环（SVIP 金色 / VIP 红色 / 普通灰色）、透明日期与每日乐语区及下拉刷新；底部统一无阴影悬浮栏居中嵌合 84dp 当前封面圆形播控球（带连贯弹出动效，横屏按屏宽自适应缩窄），并将资料库与搜索合并为「搜索」（支持歌曲 / 歌单 / 歌手检索）。
-- **丝滑沉浸播放页**：GPU 加速无抖动双语滚动歌词、三态合一播控顺序键（单曲循环 / 列表循环 / 随机播放）、四档音质专属图标（SD / HQ / SQ / HR）及系统分享（在线分享链接 / 本地分享音频文件）。
-- **原生 Media3 与三厂岛适配**：标准 `MediaLibraryService` + `MediaStyle` 通知，兼容 Android 原生媒体控件、小米超级岛、OPPO 流体云与 vivo 原子岛。
-- **低开销高性能**：懒加载无反射 DI、共享 OkHttp 连接池、Room v2 B-Tree 索引、后台检索排序流水线、零子组合列表图片降采样、Compose 重组与 WindowInsets IPC 隔离、息屏零后台轮询。
+[功能](#功能) · [下载](#下载) · [编译指南](#环境要求与编译指南) · [目录结构](#目录结构) · [架构文档](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+
+</div>
+
+<p align="center">
+  <img src="docs/assets/preview.png" alt="Aqua Groove 界面预览" width="92%">
+</p>
+
+## 功能
+
+- **本地 / 在线模式**：分为本地模式与在线模式（一种简洁的三方冈易云客户端），两种模式相互独立，互不干扰。
+- **沉浸式播放体验**：封面主色动态渐变背景、封面左右滑动切歌、GPU 加速滚动歌词，支持播放倍速、定时停止播放、播放队列管理与分享等实用功能。
+- **Material You 设计**：内置多套自然主题色板，同时支持动态取色功能，深浅主题自适应。
+- **页面美学**：全局自定义壁纸、清晰易读分栏、悬浮底栏设计与独具特色的居中圆形封面播控球设计。
+- **原生 Media3 与上岛**：基于标准 `MediaLibraryService` 与原生 `MediaStyle` 通知，兼容蓝牙与线控切歌，原生适配 Android 媒体控件及部分国产厂商类灵动岛功能。
+- **轻量低开销**：零反射懒加载依赖注入、与 Coil 共享 OkHttp 连接池、后台线程检索排序、按视图尺寸降采样解码与息屏零轮询，兼顾低端机流畅度与低内存占用。
+- **开源无广告**：以 MIT 协议发布，纯净无广告、无数据追踪。
+
+## 下载
+
+前往 [GitHub Releases](https://github.com/NeverSettleMem/Aqua-Groove/releases/latest) 下载最新正式版 APK 安装即可。
+
+| 项目 | 说明 |
+| --- | --- |
+| 系统要求 | Android 8.0（API 26）及以上，目标适配 Android 16（API 36） |
+| 适配设备 | 手机与平板通用，自动适配竖屏与横屏 |
+| 应用包名 | `com.aqua.groove` |
+
+> 本地模式需要音频文件读取权限；Android 13 及以上设备建议授予通知权限，以便锁屏与系统类灵动岛正常显示播放状态。
 
 ## 环境要求与编译指南
 
@@ -76,28 +106,28 @@ git config core.hooksPath .githooks
 
 ```text
 app/src/main/java/com/aqua/groove/
-├── AquaGrooveApp.kt                # Application 入口与共享 OkHttp 的低内存 Coil 配置
-├── MainActivity.kt                 # Edge-to-Edge 极简 Activity 与自适应根入口
+├── AquaGrooveApp.kt                # Application 与 Coil 初始化
+├── MainActivity.kt                 # 主入口 Activity
 ├── core/
-│   ├── di/AppContainer.kt          # 懒加载手动依赖注入容器（零反射冷启动）
-│   ├── network/SharedHttpClient.kt # 全局复用 OkHttpClient（共享连接池与 HTTP 缓存）
-│   └── util/                       # 海浪彩蛋音效、每日乐语、系统分享、格式化与壁纸存储
-├── domain/model/                   # @Immutable 不可变领域模型、音质与三态播放顺序枚举
+│   ├── di/AppContainer.kt          # 懒加载依赖注入容器
+│   ├── network/SharedHttpClient.kt # 共享 OkHttpClient
+│   └── util/                       # 彩蛋、每日乐语、分享与壁纸工具
+├── domain/model/                   # 领域模型与枚举
 ├── data/
-│   ├── local/                      # 【本地独立数据层】Room v2 索引库 + MediaStoreScanner + DokiMeki
-│   ├── remote/                     # 【在线独立数据层】weapi/eapi 加密 + 宽容 JSON + 歌手检索与并发缓存
-│   └── preferences/                # DataStore 配置持久化与 Android Keystore Cookie 加密存储
-├── playback/                       # Media3 后台播放服务、按需轮询控制器、原生通知与双语歌词引擎
+│   ├── local/                      # 本地曲库（Room + MediaStore）
+│   ├── remote/                     # 在线曲库（加密、接口与缓存）
+│   └── preferences/                # DataStore 配置与 Cookie 加密
+├── playback/                       # Media3 播放服务、通知与歌词解析
 └── ui/
-    ├── adaptive/                   # 四形态设备自适应规格
-    ├── theme/                      # Material 3 10 色主题色板、状态栏对比度同步与封面取色 LRU 缓存
-    ├── navigation/                 # 根导航外壳（流隔离 + 中心弹窗缩放动效）与全局壁纸背景层
-    ├── components/                 # 双波浪应用图标、四档音质专属图标、媒体卡片、居中封面悬浮底栏与弹窗
-    ├── home/                       # 极简主页（VIP 分级头像环、透明日期乐语区与下拉刷新）
-    ├── library/                    # 合并后的「搜索」页（本地后台检索+四分栏 / 在线歌曲·歌单·歌手检索）
-    ├── playlists/                  # 歌单中心与歌单详情页（支持下拉刷新与实时检索）
-    ├── player/                     # 沉浸播放页（兄弟层防穿透隔离、GPU 丝滑歌词、三态顺序键与分享）
-    └── settings/                   # 双模式隔离设置页、10 色主题弹窗、登录与规范开源关于页
+    ├── adaptive/                   # 屏幕形态自适应
+    ├── theme/                      # 主题色板与动态取色
+    ├── navigation/                 # 根导航外壳与壁纸层
+    ├── components/                 # 公共组件与悬浮底栏
+    ├── home/                       # 主页
+    ├── library/                    # 搜索与曲库
+    ├── playlists/                  # 歌单列表与详情
+    ├── player/                     # 播放页与歌词面板
+    └── settings/                   # 设置、主题、登录与关于页
 ```
 
 ## 开源协议
