@@ -4,7 +4,8 @@
 
 # Aqua Groove
 
-诞生于沼津海风与旋律交织的午后——一款纯粹、安静、轻盈的 Material Design 3 开源安卓音乐播放器。
+*诞生于沼津海风与旋律交织的午后*<br>
+一款纯粹、安静、轻盈的 Material You 风味开源安卓音乐播放器
 
 [![Release](https://img.shields.io/github/v/release/NeverSettleMem/Aqua-Groove?style=flat-square&label=release)](https://github.com/NeverSettleMem/Aqua-Groove/releases/latest)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/NeverSettleMem/Aqua-Groove/releases/latest)
