@@ -1,0 +1,60 @@
+#!/usr/bin/env sh
+set -eu
+
+GITLEAKS_BIN=""
+if command -v gitleaks >/dev/null 2>&1; then
+    GITLEAKS_BIN="gitleaks"
+elif [ -n "${LOCALAPPDATA:-}" ]; then
+    for candidate in \
+        "$LOCALAPPDATA/Microsoft/WinGet/Links/gitleaks.exe" \
+        "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+        if [ -x "$candidate" ]; then
+            GITLEAKS_BIN="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$GITLEAKS_BIN" ]; then
+    cat >&2 <<'EOF'
+[pre-push] ERROR: 'gitleaks' is not installed or not on PATH.
+Install Gitleaks before pushing:
+  - Windows: winget install Gitleaks.Gitleaks
+  - macOS:   brew install gitleaks
+  - Linux:   https://github.com/gitleaks/gitleaks/releases
+EOF
+    exit 1
+fi
+
+CONFIG_ARGS=""
+if [ -f ".gitleaks.toml" ]; then
+    CONFIG_ARGS="--config .gitleaks.toml"
+fi
+
+USE_GIT_CMD=0
+if "$GITLEAKS_BIN" git --help >/dev/null 2>&1; then
+    USE_GIT_CMD=1
+fi
+
+ZERO_SHA="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    # Skip branch deletions
+    if [ "$local_sha" = "$ZERO_SHA" ]; then
+        continue
+    fi
+
+    if [ "$remote_sha" = "$ZERO_SHA" ]; then
+        RANGE="$local_sha --not --remotes"
+    else
+        RANGE="$remote_sha..$local_sha"
+    fi
+
+    if [ "$USE_GIT_CMD" -eq 1 ]; then
+        # shellcheck disable=SC2086
+        "$GITLEAKS_BIN" git --log-opts="$RANGE" --no-banner --redact --verbose $CONFIG_ARGS .
+    else
+        # shellcheck disable=SC2086
+        "$GITLEAKS_BIN" detect --source . --log-opts="$RANGE" --no-banner --redact --verbose $CONFIG_ARGS
+    fi
+done

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clean Aqua ocean gradient background -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="98"
+                android:endY="98"
+                android:startX="10"
+                android:startY="10"
+                android:type="linear">
+                <item android:color="#4DD8FF" android:offset="0.0" />
+                <item android:color="#009FE8" android:offset="0.54" />
+                <item android:color="#045FB2" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft sunlit radiance highlight -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="30"
+                android:centerY="24"
+                android:gradientRadius="68"
+                android:type="radial">
+                <item android:color="#30B8F4FF" android:offset="0.0" />
+                <item android:color="#00009FE8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

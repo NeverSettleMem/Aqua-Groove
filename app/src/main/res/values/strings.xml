@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Aqua Groove</string>
+    <string name="notification_channel_playback">音乐播放控制</string>
+    <string name="notification_channel_playback_desc">用于后台播放控制、锁屏媒体卡片与系统流体云展示</string>
+</resources>

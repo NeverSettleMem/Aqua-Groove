@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Enforce HTTPS globally (including login, account, and playlist APIs on music.163.com) -->
+    <base-config cleartextTrafficPermitted="false" />
+
+    <!-- Allow cleartext fallback only for Netease media CDN nodes if a stream redirects to HTTP -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">music.126.net</domain>
+    </domain-config>
+</network-security-config>

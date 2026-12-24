@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude DataStore preferences containing session cookies and user metadata -->
+    <exclude domain="file" path="datastore/" />
+</full-backup-content>

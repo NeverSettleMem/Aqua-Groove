@@ -1,0 +1,47 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & IDE
+local.properties
+*.iml
+.idea/
+.vscode/
+
+# Signing keys, certificates & secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+.env
+.env.*
+!.env.example
+!*.properties.example
+
+# Build artifacts & dumps
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+*.log
+app/release/
+
+# OS generated
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.orig

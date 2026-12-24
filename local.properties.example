@@ -1,0 +1,13 @@
+# Copy this file to `local.properties` (ignored by Git) if you do not have
+# ANDROID_HOME / ANDROID_SDK_ROOT set in your environment variables.
+# Android Studio automatically creates and manages `local.properties`.
+#
+# Windows example (escape backslashes and colons):
+# sdk.dir=C\:\\Users\\<YourUser>\\AppData\\Local\\Android\\Sdk
+#
+# macOS example:
+# sdk.dir=/Users/<YourUser>/Library/Android/sdk
+#
+# Linux example:
+# sdk.dir=/home/<YourUser>/Android/Sdk
+sdk.dir=/path/to/your/Android/Sdk

@@ -1,0 +1,76 @@
+#!/usr/bin/env sh
+set -eu
+
+# 1. Block committing sensitive files, local configs, keystores, or build artifacts
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -n "$STAGED_FILES" ]; then
+    BLOCKED=""
+    OLD_IFS="$IFS"
+    IFS='
+'
+    for file in $STAGED_FILES; do
+        case "$file" in
+            local.properties|*/local.properties|\
+            keystore.properties|*/keystore.properties|\
+            signing.properties|*/signing.properties|\
+            secrets.properties|*/secrets.properties|\
+            google-services.json|*/google-services.json|\
+            .env|*/.env|\
+            *.jks|*.keystore|*.p12|*.pfx|*.pem|*.key|*.apk|*.aab)
+                BLOCKED="$BLOCKED\n  - $file"
+                ;;
+            .env.*|*/.env.*)
+                case "$file" in
+                    *.example) ;;
+                    *) BLOCKED="$BLOCKED\n  - $file" ;;
+                esac
+                ;;
+        esac
+    done
+    IFS="$OLD_IFS"
+    if [ -n "$BLOCKED" ]; then
+        printf "[pre-commit] ERROR: Refusing to commit restricted local/sensitive/artifact file(s):%b\n" "$BLOCKED" >&2
+        printf "[pre-commit] Remove them from staging with: git reset HEAD <file>\n" >&2
+        exit 1
+    fi
+fi
+
+# 2. Resolve gitleaks binary (supports PATH plus standard Windows WinGet install paths)
+GITLEAKS_BIN=""
+if command -v gitleaks >/dev/null 2>&1; then
+    GITLEAKS_BIN="gitleaks"
+elif [ -n "${LOCALAPPDATA:-}" ]; then
+    for candidate in \
+        "$LOCALAPPDATA/Microsoft/WinGet/Links/gitleaks.exe" \
+        "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+        if [ -x "$candidate" ]; then
+            GITLEAKS_BIN="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$GITLEAKS_BIN" ]; then
+    cat >&2 <<'EOF'
+[pre-commit] ERROR: 'gitleaks' is not installed or not on PATH.
+Install Gitleaks before committing:
+  - Windows: winget install Gitleaks.Gitleaks
+  - macOS:   brew install gitleaks
+  - Linux:   https://github.com/gitleaks/gitleaks/releases
+EOF
+    exit 1
+fi
+
+CONFIG_ARGS=""
+if [ -f ".gitleaks.toml" ]; then
+    CONFIG_ARGS="--config .gitleaks.toml"
+fi
+
+# Prefer modern `gitleaks git` (v8.19+), fallback to `gitleaks protect` for older v8 releases
+if "$GITLEAKS_BIN" git --help >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    exec "$GITLEAKS_BIN" git --pre-commit --staged --no-banner --redact --verbose $CONFIG_ARGS .
+else
+    # shellcheck disable=SC2086
+    exec "$GITLEAKS_BIN" protect --staged --no-banner --redact --verbose $CONFIG_ARGS
+fi
